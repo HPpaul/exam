@@ -1,0 +1,21 @@
+ERD ENTITIES & RELATIONSHIPS
+============================
+Department (1) ----< (M) Employee (1) ----< (M) Salary
+
+Department
+  PK: departmentCode
+      departmentName
+
+Employee
+  PK: employeeNumber
+  FK: departmentCode -> Department.departmentCode
+      firstName, lastName, address, position, telephone, gender, hiredDate
+
+Salary
+  PK: salaryId
+  FK: employeeNumber -> Employee.employeeNumber
+      grossSalary, totalDeduction, netSalary, monthOfPayment
+
+Cardinalities:
+  Department 1 -- M Employee  (one department has many employees)
+  Employee   1 -- M Salary    (one employee has many salary records)
